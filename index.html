@@ -3,59 +3,192 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MinecraftBots — боты для Minecraft</title>
+<title>MinecraftBots — ИИ-боты для Minecraft</title>
+<meta name="description" content="Три ИИ-бота играют в Minecraft сами: копают, строят, общаются между собой и слушаются тебя. Пульт с видом от лица бота в одном окне Windows.">
 <link rel="icon" href="/app.ico">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
+<div class="glow" aria-hidden="true"></div>
+
 <header class="top">
-  <div class="logo">MinecraftBots</div>
+  <a class="logo" href="/">
+    <img src="/app.ico" alt="" width="28" height="28">
+    <span>MinecraftBots</span>
+  </a>
+  <nav class="nav">
+    <a href="#features">Возможности</a>
+    <a href="#bots">Боты</a>
+    <a href="#pricing">Тарифы</a>
+    <a href="/support.html">Поддержка</a>
+  </nav>
   <div id="who" class="who"></div>
-  <a class="who" href="/support.html">Поддержка</a>
 </header>
 
 <main>
-  <section id="guest">
-    <h1>ИИ-боты для Minecraft</h1>
-    <p class="lead">Три бота играют сами, общаются между собой и слушаются тебя. Пульт с видом от лица бота, ручным управлением и настройками — в одном окне Windows.</p>
-    <div class="cards">
-      <div class="card"><h3>MultiBot</h3><p>Полный набор действий: копает, строит, торгует, ходит по меню серверов.</p></div>
-      <div class="card"><h3>LearnerBot</h3><p>Учится перебором: запоминает, что приносит пользу.</p></div>
-      <div class="card"><h3>ZeroBot</h3><p>Рассуждает и пишет выводы в память, придумывает навыки.</p></div>
-    </div>
-
-    <div class="panel">
-      <h2>Вход</h2>
-      <button class="btn primary" id="googleBtn">Войти через Google</button>
-      <p class="hint">Пароль хранит и проверяет Google. Мы не видим и не храним пароли — только почту и идентификатор аккаунта.</p>
-      <div id="authMsg" class="msg"></div>
-    </div>
-
-    <div class="panel">
-      <h2>Тарифы</h2>
-      <div class="cards">
-        <div class="card"><h3>Бесплатно</h3><p>Все боты и пульт. Свой ключ ИИ — вставляешь в настройках.</p><div class="price">0 ₽</div></div>
-        <div class="card accent"><h3>Подписка</h3><p>Тот же клиент, но ИИ уже включён: ключ не нужен, запросы идут через наш сервер.</p><div class="price">по подписке</div></div>
+  <section class="hero">
+    <div class="hero-text">
+      <p class="badge">Windows · Electron · запуск в один клик</p>
+      <h1>Три ИИ-бота для Minecraft, <span class="grad">которые играют сами</span></h1>
+      <p class="lead">Копают, строят, выживают, торгуют и переговариваются между собой. Ты смотришь глазами бота, вмешиваешься мышью и клавиатурой и ставишь задачи одной строкой.</p>
+      <div class="cta">
+        <a class="btn primary" href="#start">Скачать установщик</a>
+        <a class="btn ghost" href="#features">Что умеют</a>
       </div>
-      <p class="hint">Подписку выдаёт администратор вручную. Оплата появится позже.</p>
+      <div class="stats">
+        <div><b>3</b><span>бота в комплекте</span></div>
+        <div><b>60+</b><span>действий и умений</span></div>
+        <div><b>24/7</b><span>автоперезапуск</span></div>
+      </div>
+    </div>
+
+    <div class="hero-shot" aria-label="Внешний вид пульта">
+      <div class="win">
+        <div class="win-bar"><i></i><i></i><i></i><span>MinecraftBots — пульт</span></div>
+        <div class="win-body">
+          <div class="win-side">
+            <div class="dot-row"><span class="dot on"></span> MultiBot</div>
+            <div class="dot-row"><span class="dot on"></span> LearnerBot</div>
+            <div class="dot-row"><span class="dot off"></span> ZeroBot</div>
+          </div>
+          <div class="win-main">
+            <div class="view"></div>
+            <div class="hotbar"><i></i><i></i><i></i><i class="sel"></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section id="cabinet" hidden>
-    <h1>Личный кабинет</h1>
-    <div class="panel">
-      <div class="kv"><span>Аккаунт</span><b id="accEmail">—</b></div>
-      <div class="kv"><span>Подписка</span><b id="accPlan">—</b></div>
-      <div class="kv"><span>Скачивание</span><b id="accDl">—</b></div>
-      <div class="row">
-        <button class="btn primary" id="dlBtn">Скачать установщик</button>
-        <button class="btn ghost" id="outBtn">Выйти</button>
-      </div>
-      <p class="hint">Установщик поставит приложение и ботов, ярлыки и иконку. После входа в приложении появится твой статус.</p>
+  <section id="features" class="block">
+    <h2>Что умеет пульт</h2>
+    <p class="sub">Одно окно вместо десяти: вид бота, чат, меню серверов, умения, память и настройки.</p>
+    <div class="grid">
+      <article class="card">
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5h18v11H3zM8 20h8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></div>
+        <h3>Вид от лица бота</h3>
+        <p>Полноэкранный режим, снимок камеры, инвентарь по E и копирование блока средней кнопкой.</p>
+      </article>
+      <article class="card">
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 17l5-5 4 4 7-7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M14 9h6v6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></div>
+        <h3>Умения тумблерами</h3>
+        <p>Копание, стройка, рыбалка, торговля, PvP — включаешь нужное, остальное бот не трогает.</p>
+      </article>
+      <article class="card">
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v4l3 2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></div>
+        <h3>Память и обучение</h3>
+        <p>Бот запоминает, что сработало, копит навыки и умеет стирать память по кнопке.</p>
+      </article>
+      <article class="card">
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16v9H8l-4 4z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></div>
+        <h3>Чат команды</h3>
+        <p>Боты делят задачи, зовут друг друга, просят ресурсы и отвечают тебе в игре.</p>
+      </article>
+      <article class="card">
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></div>
+        <h3>Любой сервер</h3>
+        <p>Официальные, оффлайн-серверы и локальный мир. Версию и вход выбираешь в настройках.</p>
+      </article>
+      <article class="card">
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v6c0 4-3.5 7-8 8-4.5-1-8-4-8-8V7z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></div>
+        <h3>Свои ключи ИИ</h3>
+        <p>Вставляешь ключ своего провайдера — или включаешь подписку и не думаешь о нём вовсе.</p>
+      </article>
     </div>
-    <div id="cabMsg" class="msg"></div>
+  </section>
+
+  <section id="bots" class="block">
+    <h2>Кто в комплекте</h2>
+    <p class="sub">Все три бота живут в одном приложении и работают одновременно.</p>
+    <div class="grid three">
+      <article class="card bot">
+        <h3>MultiBot <span class="tag">основной</span></h3>
+        <p>Полный набор действий: копает, строит, торгует, проходит меню серверов, дерётся и убегает.</p>
+        <ul class="ticks">
+          <li>Стройка по каркасу</li>
+          <li>Меню и магазины серверов</li>
+          <li>Защита и выживание</li>
+        </ul>
+      </article>
+      <article class="card bot">
+        <h3>LearnerBot <span class="tag">учится сам</span></h3>
+        <p>Пробует варианты, сравнивает результат и запоминает, что приносит пользу — без человека рядом.</p>
+        <ul class="ticks">
+          <li>Опыты и выводы</li>
+          <li>Свои навыки</li>
+          <li>Работа в команде</li>
+        </ul>
+      </article>
+      <article class="card bot">
+        <h3>ZeroBot <span class="tag">рассуждает</span></h3>
+        <p>Разбирает задачу на шаги, сам выбирает действие, записывает размышления в память.</p>
+        <ul class="ticks">
+          <li>План из запроса</li>
+          <li>Правки после ошибок</li>
+          <li>Возврат к работе</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="block steps">
+    <h2>Как начать</h2>
+    <div class="grid three">
+      <div class="step"><b>1</b><h3>Скачай установщик</h3><p>Один .exe: распаковка, установка модулей и ярлык на рабочем столе.</p></div>
+      <div class="step"><b>2</b><h3>Впиши сервер</h3><p>Адрес, порт и версия. Для локального мира выбери «свой мир».</p></div>
+      <div class="step"><b>3</b><h3>Жми «Запустить всех»</h3><p>Боты заходят, представляются и начинают работать. Задачи — строкой в чат.</p></div>
+    </div>
+  </section>
+
+  <section id="pricing" class="block">
+    <h2>Тарифы</h2>
+    <div class="grid two">
+      <article class="card">
+        <h3>Бесплатно</h3>
+        <p>Все боты и весь пульт. Ключ ИИ вставляешь свой.</p>
+        <div class="price">0 ₽</div>
+      </article>
+      <article class="card accent">
+        <h3>Подписка</h3>
+        <p>Тот же клиент, но ИИ уже включён: ключ не нужен, запросы идут через сервис.</p>
+        <div class="price">по подписке</div>
+      </article>
+    </div>
+    <p class="hint">Подписку выдаёт администратор вручную. Оплата появится позже.</p>
+  </section>
+
+  <section id="start" class="block">
+    <section id="guest">
+      <div class="panel center">
+        <h2>Вход</h2>
+        <p class="hint">Чтобы скачать установщик и увидеть свой статус.</p>
+        <button class="btn primary big" id="googleBtn">Войти через Google</button>
+        <p class="hint">Пароль хранит и проверяет Google. Мы не видим и не храним пароли — только почту и идентификатор аккаунта.</p>
+        <div id="authMsg" class="msg"></div>
+      </div>
+    </section>
+
+    <section id="cabinet" hidden>
+      <h2>Личный кабинет</h2>
+      <div class="panel">
+        <div class="kv"><span>Аккаунт</span><b id="accEmail">—</b></div>
+        <div class="kv"><span>Подписка</span><b id="accPlan">—</b></div>
+        <div class="kv"><span>Скачивание</span><b id="accDl">—</b></div>
+        <div class="row">
+          <button class="btn primary" id="dlBtn">Скачать установщик</button>
+          <button class="btn ghost" id="outBtn">Выйти</button>
+        </div>
+        <p class="hint">Установщик поставит приложение и ботов, ярлыки и иконку. После входа в приложении появится твой статус.</p>
+      </div>
+      <div id="cabMsg" class="msg"></div>
+    </section>
   </section>
 </main>
+
+<footer class="foot">
+  <div>MinecraftBots — не связан с Mojang и Microsoft. Minecraft — торговая марка Mojang AB.</div>
+  <div class="foot-links"><a href="/support.html">Поддержка</a><a href="https://github.com/GFFRGOOGLE">GitHub</a></div>
+</footer>
 
 <script src="/config.js"></script>
 <script type="module" src="/app.js"></script>
