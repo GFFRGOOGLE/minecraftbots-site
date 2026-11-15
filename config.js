@@ -1,4 +1,4 @@
-// Настройки сайта MinecraftBots (правится вручную, ключей здесь нет)
+﻿// Настройки сайта MinecraftBots (правится вручную, ключей здесь нет)
 window.FIREBASE_CONFIG = {
   apiKey: "",
   authDomain: "",
@@ -7,9 +7,9 @@ window.FIREBASE_CONFIG = {
   appId: ""
 };
 
-// Поддержка: почта, на которую уходят письма с сайта,
-// и адрес сервера заявок (пусто — форма просто открывает письмо).
+// Поддержка: почта и метка проекта в теме письма
 window.MB_SUPPORT = {
   email: "gffrgogle.com@gmail.com",
+  project: "MinecraftBots",
   url: ""
 };
