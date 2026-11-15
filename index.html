@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MinecraftBots — боты для Minecraft</title>
+<link rel="icon" href="/app.ico">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="logo">MinecraftBots</div>
+  <div id="who" class="who"></div>
+  <a class="who" href="/support.html">Поддержка</a>
+</header>
+
+<main>
+  <section id="guest">
+    <h1>ИИ-боты для Minecraft</h1>
+    <p class="lead">Три бота играют сами, общаются между собой и слушаются тебя. Пульт с видом от лица бота, ручным управлением и настройками — в одном окне Windows.</p>
+    <div class="cards">
+      <div class="card"><h3>MultiBot</h3><p>Полный набор действий: копает, строит, торгует, ходит по меню серверов.</p></div>
+      <div class="card"><h3>LearnerBot</h3><p>Учится перебором: запоминает, что приносит пользу.</p></div>
+      <div class="card"><h3>ZeroBot</h3><p>Рассуждает и пишет выводы в память, придумывает навыки.</p></div>
+    </div>
+
+    <div class="panel">
+      <h2>Вход</h2>
+      <button class="btn primary" id="googleBtn">Войти через Google</button>
+      <p class="hint">Пароль хранит и проверяет Google. Мы не видим и не храним пароли — только почту и идентификатор аккаунта.</p>
+      <div id="authMsg" class="msg"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Тарифы</h2>
+      <div class="cards">
+        <div class="card"><h3>Бесплатно</h3><p>Все боты и пульт. Свой ключ ИИ — вставляешь в настройках.</p><div class="price">0 ₽</div></div>
+        <div class="card accent"><h3>Подписка</h3><p>Тот же клиент, но ИИ уже включён: ключ не нужен, запросы идут через наш сервер.</p><div class="price">по подписке</div></div>
+      </div>
+      <p class="hint">Подписку выдаёт администратор вручную. Оплата появится позже.</p>
+    </div>
+  </section>
+
+  <section id="cabinet" hidden>
+    <h1>Личный кабинет</h1>
+    <div class="panel">
+      <div class="kv"><span>Аккаунт</span><b id="accEmail">—</b></div>
+      <div class="kv"><span>Подписка</span><b id="accPlan">—</b></div>
+      <div class="kv"><span>Скачивание</span><b id="accDl">—</b></div>
+      <div class="row">
+        <button class="btn primary" id="dlBtn">Скачать установщик</button>
+        <button class="btn ghost" id="outBtn">Выйти</button>
+      </div>
+      <p class="hint">Установщик поставит приложение и ботов, ярлыки и иконку. После входа в приложении появится твой статус.</p>
+    </div>
+    <div id="cabMsg" class="msg"></div>
+  </section>
+</main>
+
+<script src="/config.js"></script>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
