@@ -29,6 +29,18 @@
     <p class="lead">Пиши, если что-то не работает, не приходит подписка или бот не заходит на сервер. Отвечает человек, обычно в течение дня. Почта: <b>gffrgogle.com@gmail.com</b></p>
 
     <div class="panel">
+      <h2>Чат с поддержкой</h2>
+      <div id="chatLog" style="display:flex;flex-direction:column;gap:8px;max-height:300px;overflow:auto;margin-bottom:10px"></div>
+      <div class="row">
+        <input id="chatName" placeholder="ник или имя" style="max-width:220px">
+        <input id="chatText" placeholder="сообщение" style="flex:1;min-width:200px">
+        <button class="btn primary" id="chatSend" type="button">Отправить</button>
+      </div>
+      <div id="chatMsg" class="msg"></div>
+      <p class="hint" id="chatHint">Чат работает, когда в config.js указан адрес сервера заявок. Пока его нет — сообщение можно отправить письмом ниже, ответ придёт на почту.</p>
+    </div>
+
+    <div class="panel">
       <h2>Написать письмо</h2>
       <div class="stack">
         <input id="sName" placeholder="ник в Minecraft">
@@ -89,6 +101,46 @@
   var EMAIL = (window.MB_SUPPORT && window.MB_SUPPORT.email) || "gffrgogle.com@gmail.com";
   var API = (window.MB_SUPPORT && window.MB_SUPPORT.url) || "";
   var $ = function (id) { return document.getElementById(id); };
+  var chatLog = $("chatLog");
+  function addBubble(who, text, at) {
+    var b = document.createElement("div");
+    b.textContent = text;
+    b.style.cssText = "max-width:80%;padding:8px 10px;border-radius:10px;white-space:pre-wrap;" +
+      (who === "admin" ? "align-self:flex-end;background:#1d3b2a;" : "align-self:flex-start;background:#1b2735;");
+    if (at) {
+      var t = document.createElement("div");
+      t.textContent = at;
+      t.style.cssText = "font-size:11px;color:#8b9bb4;margin-top:4px";
+      b.appendChild(t);
+    }
+    chatLog.appendChild(b);
+    chatLog.scrollTop = chatLog.scrollHeight;
+  }
+  function saveChat(msgs) { try { localStorage.setItem("mb_chat", JSON.stringify(msgs)); } catch (e) {} }
+  function loadChat() {
+    try { return JSON.parse(localStorage.getItem("mb_chat") || "[]"); } catch (e) { return []; }
+  }
+  var chatMsgs = loadChat();
+  chatMsgs.forEach(function (m) { addBubble(m.from, m.text, m.at); });
+  if (!API) $("chatHint").textContent = "Сервер чата ещё не подключён: сообщение останется в этом браузере и не уйдёт. Отправь его письмом ниже — ответ придёт на почту.";
+  $("chatSend").onclick = async function () {
+    var name = $("chatName").value.trim() || "гость";
+    var text = $("chatText").value.trim();
+    if (!text) { $("chatMsg").textContent = "Напиши сообщение"; return; }
+    var at = new Date().toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
+    addBubble("user", text, at);
+    chatMsgs.push({ from: "user", text: text, at: at });
+    saveChat(chatMsgs);
+    $("chatText").value = "";
+    if (!API) { $("chatMsg").textContent = "Сервер чата не подключён — отправь это письмом ниже"; return; }
+    try {
+      var r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: name, email: "", text: text }) });
+      if (!r.ok) throw new Error("status " + r.status);
+      $("chatMsg").textContent = "Отправлено";
+    } catch (e) {
+      $("chatMsg").textContent = "Не дошло: " + e.message + ". Отправь письмом ниже.";
+    }
+  };
   function text() {
     var name = $("sName").value.trim();
     var mail = $("sMail").value.trim();
