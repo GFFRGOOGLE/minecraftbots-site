@@ -26,32 +26,22 @@
 <main>
   <section class="block">
     <h1>Поддержка</h1>
-    <p class="lead">Пиши, если что-то не работает, не приходит подписка или бот не заходит на сервер. Отвечает человек, обычно в течение дня. Почта: <b>gffrgogle.com@gmail.com</b></p>
+    <p class="lead">Один канал связи — форма ниже. Письмо открывается в браузере на почте <b id="mailTo">gffrgogle.com@gmail.com</b> и уходит от твоего адреса; ответ придёт туда же.</p>
 
     <div class="panel">
-      <h2>Чат с поддержкой</h2>
-      <div id="chatLog" style="display:flex;flex-direction:column;gap:8px;max-height:300px;overflow:auto;margin-bottom:10px"></div>
-      <div class="row">
-        <input id="chatName" placeholder="ник или имя" style="max-width:220px">
-        <input id="chatText" placeholder="сообщение" style="flex:1;min-width:200px">
-        <button class="btn primary" id="chatSend" type="button">Отправить</button>
-      </div>
-      <div id="chatMsg" class="msg"></div>
-      <p class="hint" id="chatHint">Чат работает, когда в config.js указан адрес сервера заявок. Пока его нет — сообщение можно отправить письмом ниже, ответ придёт на почту.</p>
-    </div>
-
-    <div class="panel">
-      <h2>Написать письмо</h2>
+      <h2>Написать в поддержку</h2>
       <div class="stack">
-        <input id="sName" placeholder="ник в Minecraft">
-        <input id="sMail" type="email" placeholder="твоя почта для ответа">
-        <textarea id="sText" placeholder="что случилось: что делал, что получилось, текст ошибки" style="min-height:130px;width:100%;background:#0c1219;border:1px solid #263143;color:#e6edf7;border-radius:9px;padding:10px 12px;font:inherit"></textarea>
+        <input id="sName" placeholder="ник в Minecraft" autocomplete="off">
+        <input id="sMail" type="email" placeholder="твоя почта для ответа" autocomplete="off">
+        <input id="sVersion" placeholder="версия игры и адрес сервера" autocomplete="off">
+        <textarea id="sText" placeholder="что случилось: что делал, что получилось, текст ошибки" style="min-height:140px;width:100%;background:#0c1219;border:1px solid #263143;color:#e6edf7;border-radius:9px;padding:10px 12px;font:inherit"></textarea>
         <div class="row">
-          <button class="btn primary" id="sSend" type="button">Отправить письмом</button>
-          <button class="btn ghost" id="sCopy" type="button">Скопировать текст</button>
+          <button class="btn primary" id="sGmail" type="button">Открыть Gmail с письмом</button>
+          <button class="btn ghost" id="sCopy" type="button">Скопировать письмо</button>
+          <button class="btn ghost" id="sMailApp" type="button">Другая почта</button>
         </div>
         <div id="sMsg" class="msg"></div>
-        <p class="hint">Кнопка открывает почтовую программу с готовым письмом на gffrgogle.com@gmail.com. Если почта не настроена — скопируй текст и отправь с любого устройства.</p>
+        <p class="hint">В теме письма уже стоит пометка проекта — так видно, что письмо из MinecraftBots. Скриншоты приложи в самом письме (Win+Shift+S, затем скрепка в Gmail).</p>
       </div>
     </div>
 
@@ -68,7 +58,7 @@
     <div class="panel">
       <h2>Подписка и оплата</h2>
       <ul>
-        <li>Подписка выдаётся вручную: напиши на почту, укажи аккаунт — включим доступ.</li>
+        <li>Подписка выдаётся вручную: напиши письмо, укажи аккаунт — включим доступ.</li>
         <li>Оплата обсуждается в переписке. Карты на сайте не вводятся и не хранятся.</li>
         <li>Если подписка не появилась — напиши, проверим по аккаунту.</li>
       </ul>
@@ -98,75 +88,64 @@
 <script src="config.js"></script>
 <script>
 (function () {
-  var EMAIL = (window.MB_SUPPORT && window.MB_SUPPORT.email) || "gffrgogle.com@gmail.com";
-  var API = (window.MB_SUPPORT && window.MB_SUPPORT.url) || "";
+  var CFG = window.MB_SUPPORT || {};
+  var EMAIL = CFG.email || "gffrgogle.com@gmail.com";
+  var PROJECT = CFG.project || "MinecraftBots";
+  var TAG = "[" + PROJECT + "]";
   var $ = function (id) { return document.getElementById(id); };
-  var chatLog = $("chatLog");
-  function addBubble(who, text, at) {
-    var b = document.createElement("div");
-    b.textContent = text;
-    b.style.cssText = "max-width:80%;padding:8px 10px;border-radius:10px;white-space:pre-wrap;" +
-      (who === "admin" ? "align-self:flex-end;background:#1d3b2a;" : "align-self:flex-start;background:#1b2735;");
-    if (at) {
-      var t = document.createElement("div");
-      t.textContent = at;
-      t.style.cssText = "font-size:11px;color:#8b9bb4;margin-top:4px";
-      b.appendChild(t);
-    }
-    chatLog.appendChild(b);
-    chatLog.scrollTop = chatLog.scrollHeight;
+  $("mailTo").textContent = EMAIL;
+
+  function fields() {
+    return {
+      name: $("sName").value.trim(),
+      email: $("sMail").value.trim(),
+      version: $("sVersion").value.trim(),
+      text: $("sText").value.trim()
+    };
   }
-  function saveChat(msgs) { try { localStorage.setItem("mb_chat", JSON.stringify(msgs)); } catch (e) {} }
-  function loadChat() {
-    try { return JSON.parse(localStorage.getItem("mb_chat") || "[]"); } catch (e) { return []; }
+  function subject(d) {
+    return TAG + " Обращение" + (d.name ? " — " + d.name : "");
   }
-  var chatMsgs = loadChat();
-  chatMsgs.forEach(function (m) { addBubble(m.from, m.text, m.at); });
-  if (!API) $("chatHint").textContent = "Сервер чата ещё не подключён: сообщение останется в этом браузере и не уйдёт. Отправь его письмом ниже — ответ придёт на почту.";
-  $("chatSend").onclick = async function () {
-    var name = $("chatName").value.trim() || "гость";
-    var text = $("chatText").value.trim();
-    if (!text) { $("chatMsg").textContent = "Напиши сообщение"; return; }
-    var at = new Date().toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
-    addBubble("user", text, at);
-    chatMsgs.push({ from: "user", text: text, at: at });
-    saveChat(chatMsgs);
-    $("chatText").value = "";
-    if (!API) { $("chatMsg").textContent = "Сервер чата не подключён — отправь это письмом ниже"; return; }
-    try {
-      var r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: name, email: "", text: text }) });
-      if (!r.ok) throw new Error("status " + r.status);
-      $("chatMsg").textContent = "Отправлено";
-    } catch (e) {
-      $("chatMsg").textContent = "Не дошло: " + e.message + ". Отправь письмом ниже.";
-    }
+  function body(d) {
+    return [
+      "Проект: " + PROJECT + " (поддержка сайта)",
+      "Ник: " + (d.name || "—"),
+      "Почта для ответа: " + (d.email || "—"),
+      "Версия/сервер: " + (d.version || "—"),
+      "Дата: " + new Date().toLocaleString("ru-RU"),
+      "",
+      d.text
+    ].join("\n");
+  }
+  function check(d) {
+    if (!d.text) { $("sMsg").textContent = "Сначала напиши, что случилось"; return false; }
+    return true;
+  }
+  $("sGmail").onclick = function () {
+    var d = fields();
+    if (!check(d)) return;
+    var url = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(EMAIL) +
+      "&su=" + encodeURIComponent(subject(d)) + "&body=" + encodeURIComponent(body(d));
+    window.open(url, "_blank");
+    $("sMsg").textContent = "Открыл Gmail в новой вкладке — проверь текст и нажми «Отправить».";
   };
-  function text() {
-    var name = $("sName").value.trim();
-    var mail = $("sMail").value.trim();
-    var body = $("sText").value.trim();
-    return { name: name, email: mail, text: body };
-  }
-  function asLetter(d) {
-    return "Ник: " + (d.name || "—") + "\nПочта: " + (d.email || "—") + "\n\n" + d.text;
-  }
-  $("sSend").onclick = async function () {
-    var d = text();
-    if (!d.text) { $("sMsg").textContent = "Сначала напиши, что случилось"; return; }
-    if (API) {
-      try {
-        var r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(d) });
-        if (r.ok) { $("sMsg").textContent = "Отправлено. Ответ придёт на почту."; $("sText").value = ""; return; }
-      } catch (e) {}
-      $("sMsg").textContent = "Сервер не ответил, открываю письмо в почте.";
-    }
-    var url = "mailto:" + encodeURIComponent(EMAIL) + "?subject=" + encodeURIComponent("MinecraftBots — обращение") + "&body=" + encodeURIComponent(asLetter(d));
+  $("sMailApp").onclick = function () {
+    var d = fields();
+    if (!check(d)) return;
+    var url = "mailto:" + encodeURIComponent(EMAIL) + "?subject=" + encodeURIComponent(subject(d)) + "&body=" + encodeURIComponent(body(d));
     window.location.href = url;
+    $("sMsg").textContent = "Открыл почтовую программу. Если ничего не произошло — скопируй письмо кнопкой рядом.";
   };
   $("sCopy").onclick = async function () {
-    var d = text();
-    try { await navigator.clipboard.writeText(EMAIL + "\n" + asLetter(d)); $("sMsg").textContent = "Текст и адрес скопированы"; }
-    catch (e) { $("sMsg").textContent = "Не смог скопировать, выдели текст вручную"; }
+    var d = fields();
+    if (!check(d)) return;
+    var letter = "Кому: " + EMAIL + "\nТема: " + subject(d) + "\n\n" + body(d);
+    try {
+      await navigator.clipboard.writeText(letter);
+      $("sMsg").textContent = "Письмо скопировано — вставь его в Gmail или другую почту.";
+    } catch (e) {
+      $("sMsg").textContent = "Не смог скопировать, выдели текст вручную.";
+    }
   };
 })();
 </script>
