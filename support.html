@@ -8,31 +8,56 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="glow" aria-hidden="true"></div>
+
 <header class="top">
-  <div class="logo">MinecraftBots</div>
+  <a class="logo" href="index.html">
+    <img src="app.ico" alt="" width="28" height="28">
+    <span>MinecraftBots</span>
+  </a>
+  <nav class="nav">
+    <a href="index.html#features">Возможности</a>
+    <a href="index.html#bots">Боты</a>
+    <a href="index.html#pricing">Тарифы</a>
+  </nav>
   <a class="who" href="index.html">на главную</a>
 </header>
 
 <main>
-  <section>
+  <section class="block">
     <h1>Поддержка</h1>
-    <p class="lead">Пиши, если что-то не работает, не приходит подписка или бот не заходит на сервер. Отвечает человек, обычно в течение дня.</p>
+    <p class="lead">Пиши, если что-то не работает, не приходит подписка или бот не заходит на сервер. Отвечает человек, обычно в течение дня. Почта: <b>gffrgogle.com@gmail.com</b></p>
 
     <div class="panel">
-      <h2>Как написать</h2>
+      <h2>Написать письмо</h2>
+      <div class="stack">
+        <input id="sName" placeholder="ник в Minecraft">
+        <input id="sMail" type="email" placeholder="твоя почта для ответа">
+        <textarea id="sText" placeholder="что случилось: что делал, что получилось, текст ошибки" style="min-height:130px;width:100%;background:#0c1219;border:1px solid #263143;color:#e6edf7;border-radius:9px;padding:10px 12px;font:inherit"></textarea>
+        <div class="row">
+          <button class="btn primary" id="sSend" type="button">Отправить письмом</button>
+          <button class="btn ghost" id="sCopy" type="button">Скопировать текст</button>
+        </div>
+        <div id="sMsg" class="msg"></div>
+        <p class="hint">Кнопка открывает почтовую программу с готовым письмом на gffrgogle.com@gmail.com. Если почта не настроена — скопируй текст и отправь с любого устройства.</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Что указать в письме</h2>
       <ul>
-        <li>Почта: <b>support@example.com</b> — замени на свою перед публикацией.</li>
-        <li>В письме укажи: ник в Minecraft, что делал, что получилось, текст ошибки.</li>
-        <li>Скриншот окна приложения с вкладкой «Логи» сильно ускоряет разбор.</li>
+        <li>Ник в Minecraft и адрес сервера, если бот не заходит.</li>
+        <li>Что делал и что получилось: текст ошибки или скриншот вкладки «Логи».</li>
+        <li>Если про подписку — почту аккаунта, на который она должна быть выдана.</li>
       </ul>
-      <p class="hint">Формы на сайте нет специально: ничего не собираем, только почта.</p>
+      <p class="hint">Форм сбора данных на сайте нет: ничего не сохраняется, письмо уходит с твоей почты.</p>
     </div>
 
     <div class="panel">
       <h2>Подписка и оплата</h2>
       <ul>
-        <li>Сейчас подписка выдаётся вручную: напиши на почту, укажи аккаунт — включим доступ.</li>
-        <li>Оплата обсуждается в переписке. Никакие карты на сайте не вводятся и не хранятся.</li>
+        <li>Подписка выдаётся вручную: напиши на почту, укажи аккаунт — включим доступ.</li>
+        <li>Оплата обсуждается в переписке. Карты на сайте не вводятся и не хранятся.</li>
         <li>Если подписка не появилась — напиши, проверим по аккаунту.</li>
       </ul>
     </div>
@@ -43,14 +68,55 @@
         <dt>Бот не заходит на сервер</dt>
         <dd>Сервер может спать, стоять на белом списке или не пускать пиратские аккаунты. Проверь адрес и порт, версию игры и настройки входа.</dd>
         <dt>ИИ молчит</dt>
-        <dd>На бесплатном тарифе нужен свой ключ провайдера в настройках. Проверь ключ и баланс.</dd>
+        <dd>В бесплатной версии ИИ выключен — он входит в подписку. На подписке ключ не нужен.</dd>
+        <dt>Почему играет только MultiBot</dt>
+        <dd>В бесплатной версии доступен один бот. LearnerBot и ZeroBot, а также свои боты — по подписке.</dd>
         <dt>Как очистить память бота</dt>
         <dd>Вкладка «Умения» → «Очистить память», либо команда в чате игры «забудь всё».</dd>
-        <dt>Можно вернуть деньги</dt>
-        <dd>Условия возврата описаны в пользовательском соглашении; в спорных случаях пиши на почту.</dd>
       </dl>
     </div>
   </section>
 </main>
+
+<footer class="foot">
+  <div>MinecraftBots — не связан с Mojang и Microsoft. Minecraft — торговая марка Mojang AB.</div>
+  <div class="foot-links"><a href="index.html">Главная</a><a href="https://github.com/GFFRGOOGLE">GitHub</a></div>
+</footer>
+
+<script src="config.js"></script>
+<script>
+(function () {
+  var EMAIL = (window.MB_SUPPORT && window.MB_SUPPORT.email) || "gffrgogle.com@gmail.com";
+  var API = (window.MB_SUPPORT && window.MB_SUPPORT.url) || "";
+  var $ = function (id) { return document.getElementById(id); };
+  function text() {
+    var name = $("sName").value.trim();
+    var mail = $("sMail").value.trim();
+    var body = $("sText").value.trim();
+    return { name: name, email: mail, text: body };
+  }
+  function asLetter(d) {
+    return "Ник: " + (d.name || "—") + "\nПочта: " + (d.email || "—") + "\n\n" + d.text;
+  }
+  $("sSend").onclick = async function () {
+    var d = text();
+    if (!d.text) { $("sMsg").textContent = "Сначала напиши, что случилось"; return; }
+    if (API) {
+      try {
+        var r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(d) });
+        if (r.ok) { $("sMsg").textContent = "Отправлено. Ответ придёт на почту."; $("sText").value = ""; return; }
+      } catch (e) {}
+      $("sMsg").textContent = "Сервер не ответил, открываю письмо в почте.";
+    }
+    var url = "mailto:" + encodeURIComponent(EMAIL) + "?subject=" + encodeURIComponent("MinecraftBots — обращение") + "&body=" + encodeURIComponent(asLetter(d));
+    window.location.href = url;
+  };
+  $("sCopy").onclick = async function () {
+    var d = text();
+    try { await navigator.clipboard.writeText(EMAIL + "\n" + asLetter(d)); $("sMsg").textContent = "Текст и адрес скопированы"; }
+    catch (e) { $("sMsg").textContent = "Не смог скопировать, выдели текст вручную"; }
+  };
+})();
+</script>
 </body>
 </html>
