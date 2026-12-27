@@ -3,204 +3,112 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MinecraftBots — ИИ-боты для Minecraft</title>
-<meta name="description" content="Три ИИ-бота играют в Minecraft сами: копают, строят, общаются между собой и слушаются тебя. Пульт с видом от лица бота в одном окне Windows.">
+<title>MineAI — боты и приложение для Minecraft</title>
+<meta name="description" content="MineAI — бесплатные боты для Minecraft и приложение с трансляцией окна, чатом от имени бота, автономным игроком и мини-играми. Без подписок.">
 <link rel="icon" href="app.ico">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="glow" aria-hidden="true"></div>
-
 <header class="top">
-  <a class="logo" href="index.html">
-    <img src="app.ico" alt="" width="28" height="28">
-    <span>MinecraftBots</span>
-  </a>
+  <a class="logo" href="index.html"><img src="app.ico" alt="" width="32" height="32"><span>MineAI</span></a>
   <nav class="nav">
     <a href="#features">Возможности</a>
     <a href="#bots">Боты</a>
-    <a href="#pricing">Тарифы</a>
+    <a href="#roam">Автономный режим</a>
+    <a href="#download">Скачать</a>
     <a href="support.html">Поддержка</a>
   </nav>
-  <div id="who" class="who"></div>
 </header>
 
 <main>
   <section class="hero">
     <div class="hero-text">
-      <p class="badge">Windows · Electron · запуск в один клик</p>
-      <h1>Три ИИ-бота для Minecraft, <span class="grad">которые играют сами</span></h1>
-      <p class="lead">Копают, строят, выживают, торгуют и переговариваются между собой. Ты смотришь глазами бота, вмешиваешься мышью и клавиатурой и ставишь задачи одной строкой.</p>
+      <p class="badge">Бесплатно · Windows · Minecraft 1.21.11</p>
+      <h1>Боты и приложение <span class="grad">MineAI</span> для Minecraft</h1>
+      <p class="lead">ИИ-боты и простой автономный игрок без ИИ: заходят на сервер, видят ресурсы, играют в мини-игры, слушают команды и общаются в чате. В приложении — трансляция окна Minecraft, чат от имени бота и управление в одном окне.</p>
       <div class="cta">
-        <a class="btn primary" href="#start">Скачать установщик</a>
-        <a class="btn ghost" href="#features">Что умеют</a>
+        <a class="btn primary" href="#download">Скачать MineAI.exe</a>
+        <a class="btn ghost" href="#features">Что умеет</a>
       </div>
       <div class="stats">
-        <div><b>3</b><span>бота в комплекте</span></div>
-        <div><b>60+</b><span>действий и умений</span></div>
-        <div><b>24/7</b><span>автоперезапуск</span></div>
+        <div><b>0 ₽</b><span>всё бесплатно</span></div>
+        <div><b>4+</b><span>бота из коробки</span></div>
+        <div><b>∞</b><span>своих ботов</span></div>
       </div>
     </div>
-
-    <div class="hero-shot" aria-label="Внешний вид пульта">
+    <div class="preview">
       <div class="win">
-        <div class="win-bar"><i></i><i></i><i></i><span>MinecraftBots — пульт</span></div>
-        <div class="win-body">
-          <div class="win-side">
-            <div class="dot-row"><span class="dot on"></span> MultiBot</div>
-            <div class="dot-row"><span class="dot on"></span> LearnerBot</div>
-            <div class="dot-row"><span class="dot off"></span> ZeroBot</div>
-          </div>
-          <div class="win-main">
-            <div class="view"></div>
-            <div class="hotbar"><i></i><i></i><i></i><i class="sel"></i><i></i><i></i><i></i></div>
-          </div>
+        <div class="bar"><i></i><i></i><i></i><span>MineAI — ИИ-боты Minecraft</span></div>
+        <div class="screen">
+          <div class="side"><b>MineAI</b><span>Dream_X8801 — в игре</span><span>MultiBot — в игре</span><span>автономный режим · без ИИ</span></div>
+          <div class="game"><div class="hud">Трансляция своего Minecraft</div><div class="grass"></div></div>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="features" class="block">
-    <h2>Что умеет пульт</h2>
-    <p class="sub">Одно окно вместо десяти: вид бота, чат, меню серверов, умения, память и настройки.</p>
+  <section id="features">
+    <p class="eyebrow">Возможности</p>
+    <h2>Всё для игры и наблюдения за ботами</h2>
     <div class="grid">
-      <article class="card">
-        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5h18v11H3zM8 20h8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></div>
-        <h3>Вид от лица бота</h3>
-        <p>Полноэкранный режим, снимок камеры, инвентарь по E и копирование блока средней кнопкой.</p>
-      </article>
-      <article class="card">
-        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 17l5-5 4 4 7-7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M14 9h6v6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></div>
-        <h3>Умения тумблерами</h3>
-        <p>Копание, стройка, рыбалка, торговля, PvP — включаешь нужное, остальное бот не трогает.</p>
-      </article>
-      <article class="card">
-        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v4l3 2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></div>
-        <h3>Память и обучение</h3>
-        <p>Бот запоминает, что сработало, копит навыки и умеет стирать память по кнопке.</p>
-      </article>
-      <article class="card">
-        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16v9H8l-4 4z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></div>
-        <h3>Чат команды</h3>
-        <p>Боты делят задачи, зовут друг друга, просят ресурсы и отвечают тебе в игре.</p>
-      </article>
-      <article class="card">
-        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></div>
-        <h3>Любой сервер</h3>
-        <p>Официальные, оффлайн-серверы и локальный мир. Версию и вход выбираешь в настройках.</p>
-      </article>
-      <article class="card">
-        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v6c0 4-3.5 7-8 8-4.5-1-8-4-8-8V7z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></div>
-        <h3>Свои ключи ИИ</h3>
-        <p>Вставляешь ключ своего провайдера — или включаешь подписку и не думаешь о нём вовсе.</p>
-      </article>
+      <article class="card"><h3>Трансляция окна</h3><p>Вкладка «Вид» показывает свой клиент Minecraft целиком — с модами, ресурспаком, чатом и интерфейсом. Это окно бота, а не окно игрока.</p></article>
+      <article class="card"><h3>Чат от имени бота</h3><p>Пиши в чат сервера от имени выбранного бота из вкладок «Вид» и «Чат». Бот также отвечает игрокам на вопросы о правилах, меню и мини-играх.</p></article>
+      <article class="card"><h3>Ресурсы и мини-игры</h3><p>Бот видит руды, дерево, сундуки, дроп, мобов и игроков рядом. Умеет входить в мини-игры через меню: SkyWars, BedWars, паркур, Spleef, прятки, салки, сумо, дуэли, стройка, TNT Run.</p></article>
+      <article class="card"><h3>Слушается хозяина</h3><p>Команды из чата: «Иди за мной», «стой», «копай», «ресурсы», «играй в SkyWars». Без команд бот ничего не делает сам — если не включён автономный режим.</p></article>
+      <article class="card"><h3>Свой Minecraft с модами</h3><p>Запуск настоящего Fabric-клиента 1.21.11 в профиле «Моя сборка»: моды подключаются автоматически, читерские моды исключены.</p></article>
+      <article class="card"><h3>Без подписок</h3><p>Все боты, ИИ, создание своих ботов и наборы доступны бесплатно. Никаких кодов активации и платных тарифов.</p></article>
     </div>
   </section>
 
-  <section id="bots" class="block">
-    <h2>Кто в комплекте</h2>
-    <p class="sub">Все три бота живут в одном приложении и работают одновременно.</p>
+  <section id="bots">
+    <p class="eyebrow">Боты</p>
+    <h2>Команда ботов</h2>
     <div class="grid three">
-      <article class="card bot">
-        <h3>MultiBot <span class="tag">основной</span></h3>
-        <p>Полный набор действий: копает, строит, торгует, проходит меню серверов, дерётся и убегает.</p>
-        <ul class="ticks">
-          <li>Стройка по каркасу</li>
-          <li>Меню и магазины серверов</li>
-          <li>Защита и выживание</li>
-        </ul>
-      </article>
-      <article class="card bot">
-        <h3>LearnerBot <span class="tag">учится сам</span></h3>
-        <p>Пробует варианты, сравнивает результат и запоминает, что приносит пользу — без человека рядом.</p>
-        <ul class="ticks">
-          <li>Опыты и выводы</li>
-          <li>Свои навыки</li>
-          <li>Работа в команде</li>
-        </ul>
-      </article>
-      <article class="card bot">
-        <h3>ZeroBot <span class="tag">рассуждает</span></h3>
-        <p>Разбирает задачу на шаги, сам выбирает действие, записывает размышления в память.</p>
-        <ul class="ticks">
-          <li>План из запроса</li>
-          <li>Правки после ошибок</li>
-          <li>Возврат к работе</li>
-        </ul>
-      </article>
+      <article class="card bot"><h3>MultiBot</h3><p>Универсальный бот-помощник: команды хозяина, ресурсы, мини-игры, чат.</p></article>
+      <article class="card bot"><h3>LearnerBot</h3><p>Учится на действиях и запоминает выводы.</p></article>
+      <article class="card bot"><h3>ZeroBot</h3><p>Экспериментальный бот с собственной памятью и навыками.</p></article>
+      <article class="card bot"><h3>Dream_X8801</h3><p>Основной бот для сервера Aethra: слушает хозяина и помогает новичкам.</p></article>
+      <article class="card bot"><h3>Свои боты</h3><p>Создавай новых ботов в настройках без ограничений — бесплатно.</p></article>
+      <article class="card bot"><h3>Автономный игрок</h3><p>Отдельный режим без ИИ: сам ходит по миру и реагирует на монстров.</p></article>
     </div>
   </section>
 
-  <section class="block steps">
-    <h2>Как начать</h2>
-    <div class="grid three">
-      <div class="step"><b>1</b><h3>Скачай установщик</h3><p>Один .exe: распаковка, установка модулей и ярлык на рабочем столе.</p></div>
-      <div class="step"><b>2</b><h3>Впиши сервер</h3><p>Адрес, порт и версия. Для локального мира выбери «свой мир».</p></div>
-      <div class="step"><b>3</b><h3>Жми «Запустить всех»</h3><p>Боты заходят, представляются и начинают работать. Задачи — строкой в чат.</p></div>
+  <section id="roam" class="band">
+    <div>
+      <p class="eyebrow">Отдельный режим</p>
+      <h2>Автономный игрок без ИИ</h2>
+      <p>Включается галочкой «автономный игрок (без ИИ)» во вкладке «Вид» или командой в чате «гуляй». Бот заходит на сервер и просто живёт: ходит по округе, обходит ямы и лаву, убегает от криперов и толп монстров, а одиночных врагов бьёт, когда это безопасно. Никакой ИИ и запросов к модели.</p>
+      <ul class="checks">
+        <li>Сам гуляет и периодически меняет направление</li>
+        <li>Убегает от монстров при опасности</li>
+        <li>Бьёт одиночных монстров и ест при голоде</li>
+        <li>Останавливается командой «стоп»</li>
+      </ul>
     </div>
   </section>
 
-  <section id="pricing" class="block">
-    <h2>Тарифы</h2>
-    <div class="grid two">
-      <article class="card">
-        <h3>Бесплатно</h3>
-        <p>Только MultiBot: вид от лица бота, управление мышью и клавиатурой, копание и выживание на скриптах.</p>
-        <ul class="ticks">
-          <li>Один бот в игре</li>
-          <li>Ручное управление</li>
-          <li>Без ИИ и без своих ботов</li>
-        </ul>
-        <div class="price">0 ₽</div>
-      </article>
-      <article class="card accent">
-        <h3>Подписка</h3>
-        <p>Все три бота одновременно, ИИ-режим из коробки и свои боты.</p>
-        <ul class="ticks">
-          <li>MultiBot, LearnerBot, ZeroBot</li>
-          <li>ИИ, ключ не нужен</li>
-          <li>Свои боты и копии с памятью</li>
-        </ul>
-        <div class="price">по подписке</div>
-      </article>
-    </div>
-    <p class="hint">Подписку выдаёт администратор вручную. Оплата появится позже.</p>
-  </section>
-
-  <section id="start" class="block">
-    <section id="guest">
-      <div class="panel center">
-        <h2>Вход</h2>
-        <p class="hint">Чтобы скачать установщик и увидеть свой статус.</p>
-        <button class="btn primary big" id="googleBtn">Войти через Google</button>
-        <p class="hint">Пароль хранит и проверяет Google. Мы не видим и не храним пароли — только почту и идентификатор аккаунта.</p>
-        <div id="authMsg" class="msg"></div>
+  <section id="download">
+    <p class="eyebrow">Скачать</p>
+    <h2>MineAI для Windows</h2>
+    <div class="download-box">
+      <div>
+        <h3>MineAI.exe</h3>
+        <p>Одно окно: боты, чат, меню, умения, трансляция, логи и настройки. Нужен Windows 10/11 и .NET 8 Desktop Runtime. Minecraft 1.21.11 с Fabric и профиль «Моя сборка» — для своего клиента с модами.</p>
       </div>
-    </section>
-
-    <section id="cabinet" hidden>
-      <h2>Личный кабинет</h2>
-      <div class="panel">
-        <div class="kv"><span>Аккаунт</span><b id="accEmail">—</b></div>
-        <div class="kv"><span>Подписка</span><b id="accPlan">—</b></div>
-        <div class="kv"><span>Скачивание</span><b id="accDl">—</b></div>
-        <div class="row">
-          <button class="btn primary" id="dlBtn">Скачать установщик</button>
-          <button class="btn ghost" id="outBtn">Выйти</button>
-        </div>
-        <p class="hint">Установщик поставит приложение и ботов, ярлыки и иконку. После входа в приложении появится твой статус.</p>
-      </div>
-      <div id="cabMsg" class="msg"></div>
-    </section>
+      <a class="btn primary" href="downloads/MineAI.exe" download>Скачать MineAI.exe</a>
+    </div>
+    <div class="steps">
+      <div><b>1</b><span>Запусти MineAI.exe и выбери бота слева.</span></div>
+      <div><b>2</b><span>Нажми ▶ у бота — он войдёт на сервер из настроек.</span></div>
+      <div><b>3</b><span>Во вкладке «Вид» смотри трансляцию и включай автономный режим.</span></div>
+    </div>
   </section>
 </main>
 
-<footer class="foot">
-  <div>MinecraftBots — не связан с Mojang и Microsoft. Minecraft — торговая марка Mojang AB.</div>
-  <div class="foot-links"><a href="support.html">Поддержка</a><a href="https://github.com/GFFRGOOGLE">GitHub</a></div>
+<footer>
+  <span>MineAI — бесплатные боты и приложение для Minecraft</span>
+  <a href="support.html">Поддержка</a>
 </footer>
-
-<script src="config.js"></script>
-<script type="module" src="app.js"></script>
+<script src="app.js"></script>
 </body>
 </html>

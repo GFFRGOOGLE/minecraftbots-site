@@ -1,15 +1,5 @@
-﻿// Настройки сайта MinecraftBots (правится вручную, ключей здесь нет)
-window.FIREBASE_CONFIG = {
-  apiKey: "",
-  authDomain: "",
-  projectId: "",
-  storageBucket: "",
-  appId: ""
-};
-
-// Поддержка: почта и метка проекта в теме письма
+﻿// Настройки сайта MineAI (ключей здесь нет)
 window.MB_SUPPORT = {
   email: "gffrgogle.com@gmail.com",
-  project: "MinecraftBots",
-  url: ""
+  project: "MineAI"
 };

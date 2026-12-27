@@ -3,151 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Поддержка — MinecraftBots</title>
+<title>Поддержка — MineAI</title>
 <link rel="icon" href="app.ico">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="glow" aria-hidden="true"></div>
-
 <header class="top">
-  <a class="logo" href="index.html">
-    <img src="app.ico" alt="" width="28" height="28">
-    <span>MinecraftBots</span>
-  </a>
-  <nav class="nav">
-    <a href="index.html#features">Возможности</a>
-    <a href="index.html#bots">Боты</a>
-    <a href="index.html#pricing">Тарифы</a>
-  </nav>
-  <a class="who" href="index.html">на главную</a>
+  <a class="logo" href="index.html"><img src="app.ico" alt="" width="32" height="32"><span>MineAI</span></a>
+  <nav class="nav"><a href="index.html#features">Возможности</a><a href="index.html#bots">Боты</a><a href="index.html#download">Скачать</a></nav>
 </header>
-
 <main>
-  <section class="block">
-    <h1>Поддержка</h1>
-    <p class="lead">Один канал связи — форма ниже. Письмо открывается в браузере на почте <b id="mailTo">gffrgogle.com@gmail.com</b> и уходит от твоего адреса; ответ придёт туда же.</p>
-
-    <div class="panel">
-      <h2>Написать в поддержку</h2>
-      <div class="stack">
-        <input id="sName" placeholder="ник в Minecraft" autocomplete="off">
-        <input id="sMail" type="email" placeholder="твоя почта для ответа" autocomplete="off">
-        <input id="sVersion" placeholder="версия игры и адрес сервера" autocomplete="off">
-        <textarea id="sText" placeholder="что случилось: что делал, что получилось, текст ошибки" style="min-height:140px;width:100%;background:#0c1219;border:1px solid #263143;color:#e6edf7;border-radius:9px;padding:10px 12px;font:inherit"></textarea>
-        <div class="row">
-          <button class="btn primary" id="sGmail" type="button">Открыть Gmail с письмом</button>
-          <button class="btn ghost" id="sCopy" type="button">Скопировать письмо</button>
-          <button class="btn ghost" id="sMailApp" type="button">Другая почта</button>
-        </div>
-        <div id="sMsg" class="msg"></div>
-        <p class="hint">В теме письма уже стоит пометка проекта — так видно, что письмо из MinecraftBots. Скриншоты приложи в самом письме (Win+Shift+S, затем скрепка в Gmail).</p>
-      </div>
+  <section>
+    <p class="eyebrow">Поддержка</p>
+    <h2>Помощь по MineAI</h2>
+    <div class="card" style="max-width:850px">
+      <h3>Написать нам</h3>
+      <p>Почта поддержки: <a class="btn ghost" href="mailto:gffrgogle.com@gmail.com?subject=MineAI%20—%20поддержка" style="margin-left:8px">gffrgogle.com@gmail.com</a></p>
+      <p>Опиши проблему и приложи скриншот. Если что-то не запускается — укажи версию Windows и текст ошибки.</p>
     </div>
-
-    <div class="panel">
-      <h2>Что указать в письме</h2>
-      <ul>
-        <li>Ник в Minecraft и адрес сервера, если бот не заходит.</li>
-        <li>Что делал и что получилось: текст ошибки или скриншот вкладки «Логи».</li>
-        <li>Если про подписку — почту аккаунта, на который она должна быть выдана.</li>
-      </ul>
-      <p class="hint">Форм сбора данных на сайте нет: ничего не сохраняется, письмо уходит с твоей почты.</p>
-    </div>
-
-    <div class="panel">
-      <h2>Подписка и оплата</h2>
-      <ul>
-        <li>Подписка выдаётся вручную: напиши письмо, укажи аккаунт — включим доступ.</li>
-        <li>Оплата обсуждается в переписке. Карты на сайте не вводятся и не хранятся.</li>
-        <li>Если подписка не появилась — напиши, проверим по аккаунту.</li>
-      </ul>
-    </div>
-
-    <div class="panel">
-      <h2>Частые вопросы</h2>
-      <dl>
-        <dt>Бот не заходит на сервер</dt>
-        <dd>Сервер может спать, стоять на белом списке или не пускать пиратские аккаунты. Проверь адрес и порт, версию игры и настройки входа.</dd>
-        <dt>ИИ молчит</dt>
-        <dd>В бесплатной версии ИИ выключен — он входит в подписку. На подписке ключ не нужен.</dd>
-        <dt>Почему играет только MultiBot</dt>
-        <dd>В бесплатной версии доступен один бот. LearnerBot и ZeroBot, а также свои боты — по подписке.</dd>
-        <dt>Как очистить память бота</dt>
-        <dd>Вкладка «Умения» → «Очистить память», либо команда в чате игры «забудь всё».</dd>
-      </dl>
+    <div class="grid" style="margin-top:18px">
+      <article class="card"><h3>Всё бесплатно</h3><p>Подписок, активаций и платных тарифов нет. Все боты, ИИ, свои боты и наборы доступны сразу.</p></article>
+      <article class="card"><h3>Бот не слушает чат</h3><p>Проверь, что бот запущен и онлайн во вкладке «Вид», а ты пишешь с ника владельца из настроек. Команды: «Иди за мной», «стой», «ресурсы», «гуляй».</p></article>
+      <article class="card"><h3>Свой Minecraft не запускается</h3><p>Своему клиенту нужно около 2 ГБ свободной памяти. Закрой свой Minecraft или лишние программы и нажми «Запустить свой Minecraft».</p></article>
+      <article class="card"><h3>Мини-игры</h3><p>Скажи боту «играй в SkyWars» (или BedWars, паркур, прятки). Бот откроет /menu и попробует войти в режим.</p></article>
+      <article class="card"><h3>Автономный режим</h3><p>Галочка «автономный игрок (без ИИ)» во вкладке «Вид» или команда «гуляй». Бот ходит, убегает от монстров и бьёт их при необходимости.</p></article>
+      <article class="card"><h3>Чат от имени бота</h3><p>Во вкладке «Вид» есть строка «Чат от имени бота», во вкладке «Чат» — поле «Пишешь от имени: …». Сообщение уходит в игру от ника бота.</p></article>
     </div>
   </section>
 </main>
-
-<footer class="foot">
-  <div>MinecraftBots — не связан с Mojang и Microsoft. Minecraft — торговая марка Mojang AB.</div>
-  <div class="foot-links"><a href="index.html">Главная</a><a href="https://github.com/GFFRGOOGLE">GitHub</a></div>
-</footer>
-
-<script src="config.js"></script>
-<script>
-(function () {
-  var CFG = window.MB_SUPPORT || {};
-  var EMAIL = CFG.email || "gffrgogle.com@gmail.com";
-  var PROJECT = CFG.project || "MinecraftBots";
-  var TAG = "[" + PROJECT + "]";
-  var $ = function (id) { return document.getElementById(id); };
-  $("mailTo").textContent = EMAIL;
-
-  function fields() {
-    return {
-      name: $("sName").value.trim(),
-      email: $("sMail").value.trim(),
-      version: $("sVersion").value.trim(),
-      text: $("sText").value.trim()
-    };
-  }
-  function subject(d) {
-    return TAG + " Обращение" + (d.name ? " — " + d.name : "");
-  }
-  function body(d) {
-    return [
-      "Проект: " + PROJECT + " (поддержка сайта)",
-      "Ник: " + (d.name || "—"),
-      "Почта для ответа: " + (d.email || "—"),
-      "Версия/сервер: " + (d.version || "—"),
-      "Дата: " + new Date().toLocaleString("ru-RU"),
-      "",
-      d.text
-    ].join("\n");
-  }
-  function check(d) {
-    if (!d.text) { $("sMsg").textContent = "Сначала напиши, что случилось"; return false; }
-    return true;
-  }
-  $("sGmail").onclick = function () {
-    var d = fields();
-    if (!check(d)) return;
-    var url = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(EMAIL) +
-      "&su=" + encodeURIComponent(subject(d)) + "&body=" + encodeURIComponent(body(d));
-    window.open(url, "_blank");
-    $("sMsg").textContent = "Открыл Gmail в новой вкладке — проверь текст и нажми «Отправить».";
-  };
-  $("sMailApp").onclick = function () {
-    var d = fields();
-    if (!check(d)) return;
-    var url = "mailto:" + encodeURIComponent(EMAIL) + "?subject=" + encodeURIComponent(subject(d)) + "&body=" + encodeURIComponent(body(d));
-    window.location.href = url;
-    $("sMsg").textContent = "Открыл почтовую программу. Если ничего не произошло — скопируй письмо кнопкой рядом.";
-  };
-  $("sCopy").onclick = async function () {
-    var d = fields();
-    if (!check(d)) return;
-    var letter = "Кому: " + EMAIL + "\nТема: " + subject(d) + "\n\n" + body(d);
-    try {
-      await navigator.clipboard.writeText(letter);
-      $("sMsg").textContent = "Письмо скопировано — вставь его в Gmail или другую почту.";
-    } catch (e) {
-      $("sMsg").textContent = "Не смог скопировать, выдели текст вручную.";
-    }
-  };
-})();
-</script>
+<footer><span>MineAI — бесплатные боты и приложение для Minecraft</span><a href="index.html">На главную</a></footer>
 </body>
 </html>
